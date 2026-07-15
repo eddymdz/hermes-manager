@@ -1,0 +1,14 @@
+.env
+data/*
+!data/.gitkeep
+
+# All agent directories are gitignored by default — manage them in your own repo.
+# The example agent is the only exception tracked here as a reference template.
+agents/*
+!agents/example
+
+agents/*/.env
+
+backups/
+*.log
+.DS_Store

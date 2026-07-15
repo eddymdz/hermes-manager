@@ -1,0 +1,20 @@
+[Unit]
+Description=Hermes multi-agent stack
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=hermes
+Group=hermes
+WorkingDirectory=/opt/hermes-agents
+Environment=HERMES_UID=1000
+Environment=HERMES_GID=1000
+ExecStart=/usr/bin/docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
+ExecStop=/usr/bin/docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml down
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

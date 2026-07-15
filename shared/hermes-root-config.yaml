@@ -1,0 +1,17 @@
+# Root Hermes config for the Docker data volume (/opt/data/config.yaml).
+# Profile-specific settings still live under data/profiles/<name>/.
+
+plugins:
+  enabled:
+    - dashboard_auth/basic
+
+dashboard:
+  basic_auth:
+    username: admin
+    password: change-me
+    # secret must be at least 16 characters — generate one with:
+    #   python3 -c "import secrets; print(secrets.token_hex(24))"
+    secret: change-me-secret-16chars+
+
+tool_loop_guardrails:
+  hard_stop_enabled: true

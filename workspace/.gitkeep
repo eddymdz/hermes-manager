@@ -1,0 +1,2 @@
+# Shared workspace mounted into the Hermes container at /workspace.
+# Developer and analyst agents use MCP filesystem access here.

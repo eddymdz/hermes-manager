@@ -1,0 +1,45 @@
+name: Deploy to VPS
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull_image:
+        description: Pull latest Hermes image
+        type: boolean
+        default: true
+  push:
+    branches:
+      - main
+    paths:
+      - 'agents/**'
+      - 'shared/**'
+      - 'registry.yaml'
+      - 'docker-compose.yml'
+      - 'deploy/**'
+      - 'scripts/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            cd "${{ secrets.VPS_DEPLOY_PATH }}"
+            git fetch origin main
+            git checkout main
+            git pull --ff-only origin main
+            export HERMES_UID="$(id -u)"
+            export HERMES_GID="$(id -g)"
+            ARGS="--production"
+            if [ "${{ github.event.inputs.pull_image || 'true' }}" = "true" ]; then
+              ARGS="$ARGS --pull"
+            fi
+            ./scripts/deploy.sh $ARGS

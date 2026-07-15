@@ -1,0 +1,26 @@
+# TLS reverse proxy for Hermes agent APIs.
+# Requires DNS A records for each subdomain pointing to the VPS.
+
+{
+	email {$ACME_EMAIL}
+}
+
+orchestrator.{$DOMAIN} {
+	reverse_proxy hermes:8642
+}
+
+developer.{$DOMAIN} {
+	reverse_proxy hermes:8643
+}
+
+analyst.{$DOMAIN} {
+	reverse_proxy hermes:8644
+}
+
+operator.{$DOMAIN} {
+	reverse_proxy hermes:8645
+}
+
+dashboard.{$DOMAIN} {
+	reverse_proxy hermes:9119
+}

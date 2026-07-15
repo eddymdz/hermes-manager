@@ -1,0 +1,46 @@
+# Agent profile configuration.
+# Copy this file to agents/<your-agent-name>/config.yaml and customize.
+# See shared/defaults.yaml for all available options and their defaults.
+
+profile:
+  name: example
+  description: Replace with a one-line description of this agent's role.
+
+model:
+  # Model slug for the chosen provider.
+  # provider: anthropic  →  default: claude-sonnet-4
+  # provider: openrouter →  default: google/gemini-2.5-flash  (or any OpenRouter slug)
+  # provider: auto       →  default: anthropic/claude-sonnet-4 (provider inferred from prefix)
+  default: claude-sonnet-4
+  provider: anthropic
+
+terminal:
+  backend: local
+  home_mode: profile
+  cwd: /workspace
+
+agent:
+  disabled_toolsets: []
+
+mcp_servers:
+  # Add MCP servers this agent needs. Remove any that are not required.
+  time:
+    enabled: true
+    command: uvx
+    args: [mcp-server-time]
+
+  # Uncomment to give the agent read/write access to /workspace:
+  # filesystem:
+  #   enabled: true
+  #   command: npx
+  #   args: ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
+
+tool_loop_guardrails:
+  hard_stop_enabled: true
+  hard_stop_after:
+    exact_failure: 5
+    idempotent_no_progress: 5
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true

@@ -1,0 +1,40 @@
+# Central catalog of Hermes agents managed by this deployment.
+# Each entry maps to agents/<id>/ (or $AGENTS_DIR/<id>/) and becomes a Hermes profile at runtime.
+#
+# Add your own agents here. The 'example' entry below is a reference template —
+# set enabled: false (or remove it) once you have real agents registered.
+
+version: 1
+
+defaults:
+  image: nousresearch/hermes-agent:latest
+  gateway_port: 8642
+  dashboard_port: 9119
+
+agents:
+  example:
+    level: L1
+    role: assistant
+    description: Reference template — copy to a new agent directory and rename.
+    api_port: 8642
+    model: anthropic/claude-sonnet-4
+    enabled: false
+  richard:
+    level: L1
+    role: assistant
+    description: Reference template — copy to a new agent directory and rename.
+    api_port: 8642
+    model: google/gemini-2.5-flash
+    enabled: true
+
+  # Add your agents below. Each needs a directory under agents/<name>/ with:
+  #   SOUL.md, config.yaml, .env.example
+  # Ports must be unique and exposed in docker-compose.yml.
+  #
+  # my-agent:
+  #   level: L1
+  #   role: assistant
+  #   description: What this agent does.
+  #   api_port: 8643
+  #   model: anthropic/claude-sonnet-4
+  #   enabled: true

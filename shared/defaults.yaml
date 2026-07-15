@@ -1,0 +1,22 @@
+# Shared Hermes settings merged into every agent config by scripts/sync-profiles.py
+
+terminal:
+  backend: local
+  timeout: 180
+  home_mode: profile
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+
+tool_loop_guardrails:
+  hard_stop_enabled: true
+  hard_stop_after:
+    exact_failure: 5
+    idempotent_no_progress: 5
+
+display:
+  interim_assistant_messages: true
+
+compression:
+  enabled: true

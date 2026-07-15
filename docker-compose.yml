@@ -1,0 +1,35 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes-agents
+    restart: unless-stopped
+    command: gateway run
+    ports:
+      - "9119:9119"
+      - "8642:8642"
+      # Add one port per enabled agent from registry.yaml (api_port values).
+      # Example: - "8642:8642"
+      # - "8642:8642"
+      # - "8643:8643"
+      # - "8644:8644"
+      # - "9119:9119" # dashboard (enable after configuring dashboard auth)
+    volumes:
+      - ./data:/opt/data
+      - ./workspace:/workspace
+      - ${AGENTS_DIR:-./agents}:/repo/agents:ro
+      - ./shared:/repo/shared:ro
+      - ./registry.yaml:/repo/registry.yaml:ro
+    environment:
+      HERMES_UID: ${HERMES_UID:-1000}
+      HERMES_GID: ${HERMES_GID:-1000}
+      # Enable after setting dashboard.basic_auth + plugins in data/config.yaml:
+      HERMES_DASHBOARD: "1"
+      HERMES_DASHBOARD_HOST: "0.0.0.0"
+      HERMES_DASHBOARD_PORT: "9119"
+      HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ${DASHBOARD_USER:-admin}
+      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${DASHBOARD_PASSWORD:-change-me}
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: "2.0"
