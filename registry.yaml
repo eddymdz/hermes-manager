@@ -7,7 +7,7 @@
 version: 1
 
 defaults:
-  image: nousresearch/hermes-agent:latest
+  image: nousresearch/hermes-agent:v1.1.2
   gateway_port: 8642
   dashboard_port: 9119
 

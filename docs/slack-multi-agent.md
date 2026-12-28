@@ -104,9 +104,9 @@ Select **Slack** when prompted.
 Or ensure tokens are present and restart gateways:
 
 ```bash
-docker compose exec hermes hermes -p orchestrator gateway restart
-docker compose exec hermes hermes -p developer gateway restart
-docker compose exec hermes hermes -p analyst gateway restart
+docker compose exec hermes hermes gateway restart
+docker compose exec hermes hermes gateway restart
+docker compose exec hermes hermes gateway restart
 ```
 
 Check status:
@@ -180,7 +180,7 @@ No public URL needed — Slack uses **Socket Mode** (outbound WebSocket from you
 ```bash
 ./scripts/deploy.sh --production --pull
 # configure data/profiles/*/.env with Slack tokens
-docker compose exec hermes hermes -p orchestrator gateway restart
+docker compose exec hermes hermes gateway restart
 ```
 
 Docs: [deploy/README.md](../deploy/README.md)

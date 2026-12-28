@@ -26,9 +26,11 @@ cd "$ROOT"
 while IFS= read -r profile; do
   [[ -n "$profile" ]] || continue
   echo "registering profile: $profile"
-  $COMPOSE exec -T hermes hermes profile create "$profile" 2>/dev/null || true
-  $COMPOSE exec -T hermes hermes -p "$profile" gateway restart 2>/dev/null || \
-    $COMPOSE exec -T hermes hermes -p "$profile" gateway start 2>/dev/null || true
+  "${COMPOSE[@]}" exec -T hermes hermes profile create "$profile" 2>/dev/null || true
 done < <(enabled_agents)
+
+# One host gateway serves every profile, so restart it once to load the synced files.
+echo "restarting gateway"
+"${COMPOSE[@]}" exec -T hermes hermes gateway restart
 
 echo "profiles registered"

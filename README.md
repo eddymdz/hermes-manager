@@ -93,7 +93,7 @@ See `agents/example/` for a documented template of each.
 ```bash
 # Edit agents/<name>/SOUL.md or config.yaml, then:
 ./scripts/sync-profiles.sh
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 ```
 
 ## Quick start (local Docker)
@@ -170,7 +170,7 @@ docker compose ps
 
 # Resync config after editing agents/ or shared/
 ./scripts/sync-profiles.sh
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 
 # Open a shell inside the container
 docker compose exec hermes sh
@@ -192,7 +192,7 @@ docker compose exec hermes hermes -p <name> profile show
 docker compose exec hermes hermes -p <name> gateway status
 
 # Restart a single agent's gateway (picks up .env changes)
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 
 # Wipe a profile's memory (use carefully)
 docker compose exec hermes hermes -p <name> memory clear
@@ -237,7 +237,7 @@ Quick start for any platform — add tokens to `agents/<name>/.env`, resync, res
 
 ```bash
 ./scripts/sync-profiles.sh
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 docker compose exec hermes hermes -p <name> gateway status
 ```
 

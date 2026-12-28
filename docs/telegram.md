@@ -48,7 +48,7 @@ Select **Telegram** when prompted. The wizard validates the token and stores it 
 Or skip the wizard if the env vars are already set and just restart the gateway:
 
 ```bash
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 ```
 
 ## 5. Verify the connection
@@ -96,5 +96,5 @@ No public URL is needed — Hermes uses **long polling** by default, so it works
 
 ```bash
 ./scripts/deploy.sh --production --pull
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 ```

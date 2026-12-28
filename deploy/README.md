@@ -106,7 +106,7 @@ Config-only change (no image pull):
 ```bash
 ./scripts/sync-profiles.sh
 docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml exec hermes \
-  hermes -p developer gateway restart
+  hermes gateway restart
 ```
 
 ## GitHub Actions SSH deploy

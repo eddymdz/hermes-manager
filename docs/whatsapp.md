@@ -64,7 +64,7 @@ Once paired, `creds.json` is written to `data/profiles/<name>/whatsapp/session/`
 ### 3. Start the gateway
 
 ```bash
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 docker compose exec hermes hermes -p <name> gateway status
 ```
 

@@ -44,7 +44,7 @@ Resync:
 ## 3. Start the gateway
 
 ```bash
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 docker compose exec hermes hermes -p <name> gateway status
 ```
 
@@ -133,5 +133,5 @@ No open ports or public URL needed — Hermes uses the Matrix client-server API 
 
 ```bash
 ./scripts/deploy.sh --production --pull
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 ```

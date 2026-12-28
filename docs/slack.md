@@ -66,7 +66,7 @@ Then resync:
 ## 6. Start the gateway
 
 ```bash
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 ```
 
 Verify:
@@ -122,5 +122,5 @@ Slack uses **Socket Mode** (outbound WebSocket) — no public URL or open ports 
 
 ```bash
 ./scripts/deploy.sh --production --pull
-docker compose exec hermes hermes -p <name> gateway restart
+docker compose exec hermes hermes gateway restart
 ```
