@@ -32,6 +32,16 @@ Session credentials are stored in `data/profiles/<name>/whatsapp/session/` and p
 
 **Requirements:** Node.js must be available inside the container (Hermes bundles it, so no extra steps are needed).
 
+### 0. Install the bridge dependencies (optional)
+
+Pairing installs them on first use. To do it ahead of time, without enabling WhatsApp:
+
+```bash
+./scripts/install-whatsapp.sh <name>   # omit <name> for the default profile
+```
+
+Keep the `WHATSAPP_*` settings in `agents/<name>/.env`: the next sync overwrites anything the pairing wizard writes to the profile's `.env`.
+
 ### 1. Configure the agent env
 
 Edit `agents/<name>/.env`:

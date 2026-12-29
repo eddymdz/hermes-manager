@@ -5,8 +5,8 @@ services:
     restart: unless-stopped
     command: gateway run
     ports:
-      - "9119:9119"
-      - "8642:8642"
+      - "${BIND_ADDR:-0.0.0.0}:9119:9119"
+      - "${BIND_ADDR:-0.0.0.0}:8642:8642"
       # Add one port per enabled agent from registry.yaml (api_port values).
       # Example: - "8642:8642"
       # - "8642:8642"
@@ -31,5 +31,5 @@ services:
     deploy:
       resources:
         limits:
-          memory: 4G
-          cpus: "2.0"
+          memory: ${HERMES_MEMORY:-4G}
+          cpus: "${HERMES_CPUS:-2.0}"
